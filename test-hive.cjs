@@ -9,7 +9,17 @@ for(const hash of ['','#drone-hive']){
  if(!hash)dom['.grid'].children[2].onclick()
  assert(dom.dialog.open)
  assert.match(dom['#content'].innerHTML,/253/)
+ assert.match(dom['#content'].innerHTML,/previews\/deployment.mp4/)
+ for(const [i,file] of [[2,'deployment'],[7,'arcade']]){
+  assert(dom['.grid'].children[i].innerHTML.includes('previews/'+file+'.jpg'))
+  for(const ext of ['jpg','mp4'])assert(fs.existsSync(folder+'previews/'+file+'.'+ext))
+ }
  assert.match(dom['#content'].innerHTML,/drone-hive\/index.html/)
+}
+{
+ const dom={},document={querySelector:s=>dom[s]??=fake(),querySelectorAll:()=>[],createElement:fake}
+ vm.runInNewContext(read('app.js'),{document,location:{hash:'#arcade'},requestAnimationFrame(){},matchMedia:()=>({matches:true})})
+ for(const text of ['previews/arcade.mp4','Play Obsidian Arcade','showcase.html'])assert(dom['#content'].innerHTML.includes(text))
 }
 const html=read('drone-hive/index.html')
 for(const m of html.matchAll(/(?:src|href)="([^"]+)"/g))if(!m[1].includes(':'))read('drone-hive/'+m[1].split('#')[0])

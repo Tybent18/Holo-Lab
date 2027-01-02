@@ -11,7 +11,7 @@ const project=(j,model)=>[projects[j][0],projects[j][1],projects[j][2],model,pro
 const sets=[
 [project(1,0),['USB game controller','Embedded systems','I soldered and programmed a controller with buttons and directional sensor input.',2,'I adapted existing arcade code and connected the controller over USB. The original interface code is missing, so I can describe its behavior but can’t reproduce the exact sensor configuration.'],['Nexys FPGA','Digital logic','I programmed logic gates and demonstrated their outputs on a physical board.',3,'In a separate logic design lab I calculated circuit behavior and my partner rendered the wiring diagrams. My microcomputer coursework also covered digital pins, analog input and serial output.']],
 [project(2,5),project(3,1),project(5,4),project(6,6)],
-[project(0,2),project(4,4)],
+[project(0,2),project(4,4),project(7,4)],
 [...document.querySelectorAll('#history details')].map((d,j)=>[['Aetna','Amazon SAT1','UTSA research','Engineering studies'][j],d.querySelector('small').textContent,['I helped members navigate benefits, handling over 1,000 calls in a typical month.','I used station rates and inventory mix to balance workloads across two floors.','I worked on a lab website and presented Web Print in summer 2018.','My coursework spanned mechatronics, computer engineering and robotics.'][j],j+1,d.querySelector('p').textContent]),
 [['Starlore','Daycare','Exploration badges give children credit for trying something new.',1],['Evergrove Academy','Elementary','Badges track progress as students demonstrate skills at each grade level.',4],['Silverleaf Academia','Middle school','Student houses connect identity to interests like mathematics and science.',2],['Fablecroft Institute','High school','Students work to restore privileges after breaking school rules.',3],['Rhinehart University','University','Thunder Camp introduces students to mentors. Signal Path focuses on coding.',4],['Lazy Math Basic','Launch plan','Start with one subject and test whether learners come back before expanding.',6]]]
 let current=-1,deck=group,pos=0,aim=0,time=0,stop=matchMedia('(prefers-reduced-motion: reduce)').matches,drag=null,swiped=false,tiles=[],w,h,W,stamp=0
@@ -25,8 +25,13 @@ function show(g=-1,start=0){
  ring.replaceChildren();dots.replaceChildren()
  tiles=deck.map(([name,label,text,m,more,j],i)=>{
  let b=el('button',ring);b.className='tile';let col=colors[g<0?i:mod(g+i,5)];b.style.setProperty('--rgb',col);b.style.setProperty('--glow','rgb('+col+')')
- el('small',b,label);let c=el('canvas',b);c.width=520;c.height=300;c.setAttribute('aria-hidden','true')
- el('b',b,name);el('i',b,text);el('em',b,g<0?'Explore section':name==='Drone Hive'?'Explore simulation':j===1?'Watch demo':more?'View details':'Read concept')
+ el('small',b,label);let c
+ if(demos[name]){
+  const img=el('img',b)
+  img.src='previews/'+demos[name][0]+'.jpg'
+  img.alt='';img.draggable=false;img.className='tileDemo'
+ }else{c=el('canvas',b);c.width=520;c.height=300;c.setAttribute('aria-hidden','true')}
+ el('b',b,name);el('i',b,text);el('em',b,g<0?'Explore section':name==='Drone Hive'?'Explore simulation':name==='Obsidian Arcade'?'Watch arcade demo':j===1?'Watch demo':more?'View details':'Read concept')
  b.onclick=ev=>{if(swiped&&ev.detail)return;if(g<0)show(i);else if(i!==idx())go(i);else activate()}
  let d=el('button',dots);d.setAttribute('aria-label','Rotate to '+name);d.onclick=()=>go(i)
  return {b,c,m,col}
@@ -67,7 +72,7 @@ let f=floor.getContext('2d');f.setTransform(1.5,0,0,1.5,w*.75,h*1.17);f.clearRec
 let R=Math.min(w*.52,760)
 for(let i=0;i<17;i++){let r=R*(.26+i*.053);f.strokeStyle='rgba(64,206,255,'+([2,11,14].includes(i)?.52:.115)+')';f.setLineDash(i===14?[2,7]:[]);f.beginPath();f.ellipse(0,0,r,h*.185*r/R,0,0,7);f.stroke()}
 f.setLineDash([]);for(let k=0;k<6;k++){let start=k*1.047+time*.28;f.beginPath();f.strokeStyle='#4ffce6';f.lineWidth=2;f.ellipse(0,0,R*.74,h*.137,0,start,start+.35);f.stroke();f.lineWidth=1}
-tiles.forEach((o,i)=>model(o,time+i*.65+pos*.6))}
+tiles.forEach((o,i)=>o.c&&model(o,time+i*.65+pos*.6))}
 function loop(t){if(!lab.hidden&&lab.getBoundingClientRect().bottom>0&&t-stamp>32){stamp=t;if(!drag&&Math.abs(aim-pos)>.0005){pos+=(aim-pos)*.21;layout()}if(!stop){time+=.013;draw()}}requestAnimationFrame(loop)}
 stage.onpointerdown=e=>{if(e.button!==0)return;swiped=false;drag={x:e.clientX,p:pos}}
 stage.onpointermove=e=>{if(!drag)return;let dx=e.clientX-drag.x;if(Math.abs(dx)>7){swiped=true;stage.setPointerCapture(e.pointerId);stage.classList.add('dragging')}if(swiped){pos=drag.p-dx/Math.min(290,w*.54);layout()}}

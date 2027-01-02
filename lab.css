@@ -34,3 +34,6 @@ dialog::backdrop{backdrop-filter:blur(6px)}
 .hiveRow i{display:block;border-radius:8px;height:9px;background:#6ce6d7}
 .hiveRow:nth-of-type(2) i{background:#ffd17b}
 .hiveRow b{text-align:right}
+
+.tile .tileDemo{display:block;width:100%;height:auto;min-height:0;max-height:42%;object-fit:contain;border-radius:8px;pointer-events:none;position:relative}
+dialog .projectDemo{display:block;margin:0 auto 16px;object-fit:contain;background:#07121e}

@@ -9,9 +9,25 @@ const projects=[
 ['Adaptive Memory','Research','Can forgetting help a model learn something new? I compared three strategies using handwritten digits.','Five random seeds tested persistent memory, passive decay and reinforced retention.','I wanted to know whether losing old information would help a model adjust to a new task. In this test, passive decay reduced accuracy.','Reinforced retention performed similarly to the persistent baseline. Neither decay approach improved retention of the first task in this experiment.'],
 ['AI Media Studio','Software','A personal video production tool for previewing themes, adjusting audio and exporting short explainers.','From a production workflow to a short tax explainer.','I wanted to coordinate several production tasks without rebuilding the same video layout every time. I added preview and theme controls so I could make decisions before export.','The archived work includes a live render demo and a short tax explainer. Feature-length production remains a long-term goal.'],
 ['Human–AI Codecision','Research','When should a person intervene in an automated decision? I tested policies under changing conditions.','3,600 synthetic decisions with a shift in the final quarter.','I modeled what happens when the reliability of an automated partner changes during a task.','Each policy ran for 180 trials per seed across five seeds. All decisions were simulated. The results cannot establish how real people would respond.'],['Decentralized Swarm','Research','How do incentives and communication limits shape group behavior?','First-stage checks cover reward accounting, rule-based baselines and reproducibility.','My undergraduate nanotechnology research inspired me to ask how small agents coordinate when each one has limited information.','I checked how the simulation records rewards and compared rule-based strategies. These tests establish a baseline for future learning experiments. The animated sculpture on this page is artwork, separate from the experiment.']]
+projects.push(['Obsidian Arcade','Software','Six browser games, from puzzle battles to a living insect colony.','Six games built with JavaScript, Canvas and SVG.','I built a browser arcade where players can switch themes and navigate six games with a keyboard, mouse or touch.','Chainbound checks every move against its puzzle grid. Spinfinity models collisions and friction. Hive Protocol gives each insect its own job.'])
+const demos={
+ 'Obsidian Arcade':['arcade','Chainbound puzzle battle in Obsidian Arcade'],
+ 'Drone Hive':['deployment','Retriever installing a reserve egg between two nests']
+}
+function demoPlayer(name){
+ const [file,label]=demos[name]
+ return '<video class="projectDemo" playsinline muted controls preload="none" poster="previews/'+file+'.jpg" src="previews/'+file+'.mp4" aria-label="'+label+'"></video>'
+}
+function openArcade(){
+ const url='https://tybent18.github.io/Obsidian-Arcade/'
+ const [name,,,,intro,notes]=projects.find(([title])=>title==='Obsidian Arcade')
+ openPanel(name,'<section class="hiveStudy">'+demoPlayer(name)+'<p>'+intro+'</p><a class="launchHive" href="'+url+'">Play Obsidian Arcade <span aria-hidden="true">↗</span></a><p>'+notes+'</p><a href="'+url+'showcase.html">Watch individual game demos ↗</a><a href="https://github.com/Tybent18/Obsidian-Arcade">View the source on GitHub ↗</a></section>')
+}
 let eng=false,filter='All'
 const colors=['#68ffe0','','#8fbaff','#d4adff','#ffb178','#89f6d4','#66f2d2']
 function art(i){
+const demo=demos[projects[i][0]]
+if(demo)return '<img class="thumb" src="previews/'+demo[0]+'.jpg" alt="'+demo[1]+'">'
 if(i===1)return '<img class=thumb src="cart.jpg" alt="EV3 robot approaching an obstacle">'
 let a=colors[i],s=''
 for(let j=0;j<25;j++){
@@ -23,7 +39,7 @@ return '<svg class="thumb" aria-hidden="true" viewBox="0 0 400 200" style="backg
 function render(){
 $('#filters').replaceChildren();$('.grid').replaceChildren()
 for(let t of ['All','Software','Robotics','Research']){let b=document.createElement('button');b.textContent=t;b.style.padding='7px 11px';b.setAttribute('aria-pressed',t===filter);if(t===filter)b.className='primary';b.onclick=()=>{filter=t;render();$('#filters .primary').focus()};$('#filters').append(b)}
-projects.forEach(([name,cat,q,e,p,r],i)=>{if(filter!='All'&&filter!=cat)return;let b=document.createElement('button');b.className='card';b.innerHTML=art(i)+'<span class=body><small>'+cat+'</small><b>'+name+'</b><em>'+(eng?e:q)+'</em><strong>'+(name==='Drone Hive'?'Explore simulation':i===1?'Watch robot demo':'View project')+'</strong></span>';b.onclick=name==='Drone Hive'?openHive:()=>openPanel(name,(i===1?'<video playsinline muted controls poster="cart.jpg" src="cart.mp4" aria-label="A small classroom robot turns near a moving obstacle"></video>':'')+'<p>'+p+'</p><small>Technical notes</small><p>'+r+'</p>'+(i===0?'<a href="https://github.com/Tybent18/ai-debugger-pro">GitHub repository</a>':''));$('.grid').append(b)})
+projects.forEach(([name,cat,q,e,p,r],i)=>{if(filter!='All'&&filter!=cat)return;let b=document.createElement('button');b.className='card';b.innerHTML=art(i)+'<span class=body><small>'+cat+'</small><b>'+name+'</b><em>'+(eng?e:q)+'</em><strong>'+(name==='Drone Hive'?'Explore simulation':name==='Obsidian Arcade'?'Watch arcade demo':i===1?'Watch robot demo':'View project')+'</strong></span>';b.onclick=name==='Drone Hive'?openHive:name==='Obsidian Arcade'?openArcade:()=>openPanel(name,(i===1?'<video playsinline muted controls poster="cart.jpg" src="cart.mp4" aria-label="A small classroom robot turns near a moving obstacle"></video>':'')+'<p>'+p+'</p><small>Technical notes</small><p>'+r+'</p>'+(i===0?'<a href="https://github.com/Tybent18/ai-debugger-pro">GitHub repository</a>':''));$('.grid').append(b)})
 }
 document.querySelectorAll('.modes button:not(#enter)').forEach((b,i,list)=>b.onclick=()=>{eng=!!i;document.body.classList.toggle('engineering',eng);list.forEach(a=>a.setAttribute('aria-pressed',a===b));render()});render()
 const c=$('header canvas'),ctx=c.getContext('2d'),button=$('#pause');c.width=1040;c.height=850
@@ -43,6 +59,7 @@ function openHive(){
  const repo='https://github.com/Tybent18/distributed-drone-hive'
  const scores=[['25%',219],['50%',253],['75%',171]]
  openPanel('Drone Hive',`<section class="hiveStudy">
+ ${demoPlayer("Drone Hive")}
  <small>Autonomous systems &nbsp; / &nbsp; Simulation</small>
  <p>I designed a chain of nests so drones could explore unstable excavation sites. If a nest fails, can small emergency stations keep a route open and give stranded drones a place to recharge?</p>
  <a class="launchHive" href="./drone-hive/index.html">Launch Depth Lab <span aria-hidden="true">↗</span></a>
@@ -71,3 +88,4 @@ function openHive(){
  </section>`)
 }
 if(location.hash==='#drone-hive')openHive()
+if(location.hash==='#arcade')openArcade()
