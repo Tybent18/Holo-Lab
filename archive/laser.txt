@@ -1,0 +1,358 @@
+Laser
+
+Irradiance
+Watts per square centimeter
+Higher irradiance
+Higher risk
+Light Reflection
+Diffuse
+Strikes uneven surface
+Specular
+Strikes a mirror light reflective surfaces
+Laser Classification
+Class 1
+Power output too low to cause eye or skin damage
+Laser Printer
+Class 2
+Visible laser
+1mW
+Causes user to blink to protect eye
+Class 3A
+Require control measures to prevent intrabeam viewing
+May be visible or invisible
+1-5mW
+Can cause damage if viewed through optics
+Class 3B
+Visible or invisible
+5-500mW continuous wave
+Intrabeam eye hazard
+Specular reflection hazard
+Output below 125mJ for pulsed system
+Class 4
+Like 3B, but a bit more dangerous
+Intrabeam hazard
+Diffuse reflection hazard
+Fire hazard
+New Classifications 
+Class 1M
+Invisible 
+Hazard if viewed through collecting -optical aids
+Handheld magnifier
+Microscope
+Binocular
+Telescope 
+Class 2M
+Visible
+Hazard is viewed through optical aids
+Class 3R
+Marginal ocular risk
+Visible or invisible
+Non Classical
+Harmonic generation of light waves
+At integral multiples of the frequency of the original wave
+Need multiple protection
+Diode and Semiconductor
+Highly divergent  but still hazardous
+Constructs
+Junction plate 
+Substrate
+Divergent Laser Beam
+Focusing Optics
+Increases hazard
+Expanded Beams
+Diameter increases
+Total power doesn't change
+Reduces irradiance
+Providing multiple reflective optics to expand diameter
+Common Accidents
+Not wearing eyewear protection
+Stray reflections from shiny objects
+Usually jewelry
+Wearing wrong eyewear
+Failure to contain beams
+High voltage is overlooked
+Systems improperly stored
+Personal factors
+Rushing
+Laser alignment
+Use viewing aids
+Eye Injury
+UV 
+Damage Cornea and Lens
+180-400nm
+Invisible to the eye
+Delayed health effects
+Like sunburn
+Can result to cataracts 
+Antibiotics that make the effects worse
+Antibiotics
+Antihistamines
+Diuretics
+Cardiovascular Drugs
+Visible
+Focus on Lens and sometimes retina
+Infrared
+Attack retina
+Far ranges attack the cornea 
+Skin Injury
+UV
+Up to 266
+Energy reaches the epidermis
+Up to 337
+Penetrates and absorbed by the Dermis
+Visible
+Up to 442
+Penetrates to the Subcutaneous 
+Deep skin
+Up to 514
+Most of the energy absorbed in the epidermis, but penetration reaches Subcutaneous 
+Up to 647
+energy absorbed in the epidermis and Subcutaneous 
+Penetration reaches Subcutaneous 
+Up to 680
+90% of energy absorbed by skin
+Penetration reaches Subcutaneous 
+Infrared
+Up to 800
+90% of energy absorbed by skin
+Penetration reaches Subcutaneous
+Up to 1064
+80% of energy absorbed by skin
+Penetration reaches Subcutaneous
+Far Infrared
+Deposited onto the surface of the skin
+UV Protection
+Laser Protective Eyewear
+Face Shields
+Long Sleeve
+Gloves
+Clean Room Clothing
+Polycarbonate Barriers
+Glass
+Sunblock
+Does not work for laser
+Anything over 150nm can penetrate
+Visible Light 
+Brightest Light Source
+Brighter when focused by the Lens of the eye
+Startle Hazard
+Causes double vision
+And forces muscle movement
+Near Infrared
+700-1400nm
+800-820
+Titanium Sapphire 
+Seems to be on the edge of the visible spectrum
+Only 3% of its power is visible
+The rest is absorbed into the eye
+Most Dangerous
+Invisible 
+Attacks the deepest parts of the eyes
+Flash and a Pop occurs
+A small portion of the retina explodes
+Mid Infrared
+1400-3000
+Seen as Eye Safe
+Used in fiber optics communication
+Very dangerous
+Far Infrared
+3000nm-1mm
+Seen as Eye Safe
+Used to cut tissue
+Extremely dangerous
+Non Beam Hazard
+Electric Shock
+Grounding
+Bad wiring
+Operation
+Maintenance
+Service
+Cooling Agent Leaks
+Such as water
+Fire Hazards
+Beam interaction with materials
+Electrical sparks
+Lamp flashes
+Pressure
+Compressed gas
+Tubing corrosion
+Toxicity
+Oxygen Asphyxiation
+Proper testing of Vacuum Chambers
+Chemical
+Class 4 Lasers cause explosion when near flammable chemicals
+Mechanical
+Struck by robots
+Seismic
+Bracing equipment for earthquakes
+Confined Space
+Small areas cause problems
+Noise Level
+Use ear protection when laser reaches a certain noise level
+Cryogenics
+Asphyxiation 
+Frostbite
+Laser-generated Air Contaminant 
+Fumes
+Smoke and odors
+Unsuspected Byproducts
+Harmful Aerosols
+Housekeeping hazards
+Can produce stray reflections
+Can cause trip hazards
+Can cause every other hazard
+Laser Dyes
+Carcinogenic
+Mutagenic
+Highly flammable
+Radiation
+X-ray
+Neutron
+Blue Light and UV
+Similar to welding torch
+Avoid viewing bright light
+Wear eye protection
+Lab Safety Tools
+Interlocks
+Used with Class 3B and lower Lasers
+Used to protect unauthorized entry
+Shuts laser down if an unauthorized person enters laser area
+Gives status of laser
+Pressure Pads
+Activated by stepping on them
+Light Curtains
+Interlocks tripped
+When something passes through the curtain beams
+Beam Blocks
+Barriers that block out beams
+Wavelength specific
+Standard
+Things to check
+Combustibility
+Durability
+Reflectivity
+Beam Dumps
+Used to absorb laser energy
+Beam Tubes
+Enclose beam along path
+Cancel out air turbulence and dust
+Infrared Viewers 
+Night vision
+Sensor Cards
+Beam produces glow
+Fluorescence 
+Used for invisible beams
+Also use 
+Polaroid Paper
+Burn Paper
+Remote Viewing
+Locate stray beams
+Special viewers are used for different beams
+Used especially with Class 4 Lasers
+Enclosures
+
+Walking Path Barriers
+Space between tables 
+Barrier should be used to block walk path through laser area
+Curtains
+Divide rooms and conceal light
+Neutral Density Filters
+Reduce beam output
+When placed in beam path
+Irises
+Used to help center beams on the path
+Labels
+Laser
+Class of Laser
+Wavelength
+Maximum power
+Pulse duration
+Types
+Logo Label
+Class
+Max power
+Wavelength
+Protective
+House label
+Interlocks
+Aperture
+Exit area
+Certification
+FPS Standard 
+Federal Product Safety
+Laser Signs
+Caution
+Radiation below max permissible exposure
+Usually up to class 2 or 3A
+No physical danger
+Danger
+Radiation above max permissible exposure
+Class 3B and above
+Sometimes class 3A
+Notice
+Temporary alignment service work
+Protective Clothing
+Protective Clothing
+Worn for UV exposure
+Eyewear
+Full Protection
+Designed to totally block laser radiation
+Alignment
+Applies to only visible wavelengths
+Provides less than full protection
+Will NOT stop a full power direct beam
+Selection Basis
+Wavelength
+Fit
+Comfortable
+Full Protection
+Should not be clumsy
+Weight shouldn't be heavy
+Prescription
+Optical Density
+Let's light through in intervals of base ten
+Descending order filters
+10% on down
+Visible Light Transmission
+The higher the VLT the easier it is to see through
+Prescription
+Ground Prescriptions
+Inserts
+Flips
+Over Glasses
+For large goggles 
+Sensor Card Use
+Should allow you to see the fluorescence
+Field of Vision
+Peripheral
+Anti-fog
+Problems
+Improper Fit
+Multi Wavelength needs
+Limited VLT
+Eyewear Degradation
+Due to exposure to UV 
+Ultrafast Pulses
+OD may drop from 5-50%
+Eyewear matching OD requirement of the lab
+Eyewear Labeling
+May not always be there 
+Fiber Optics
+Thin strands of glass or plastic
+Size of a human hair
+Can be arranged in bundles
+Transit laser light over distances
+Hazards
+Disconnecting fibers can be flammable
+ Excessive Radiation
+Sharp
+Bright Light
+Protection
+Armored and fireproof cladding
+Fireproof conduit
+Label equipment
+Cap off fibers when not in use
+Use sharps container
+Keep away from oven and heaters
+Eyewear protection
+Cover termination areas with black cloth

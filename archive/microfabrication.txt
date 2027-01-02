@@ -1,0 +1,43 @@
+Website 1
+
+Title: Microfabrication
+
+Front End
+Structure
+WordPress
+Godaddy
+HTML 4 vs 5
+More structure to webpage
+Shouldn't take too long
+Adding forms for login
+
+Presentation
+CSS
+Backgrounds
+Images
+Should take the longest
+Must create different objects for interaction purposes
+Behavior
+Javascript
+What each click does
+How the user interacts with the site
+Should take the least amount of time
+Backend
+PHP 
+Should create a connection to data and webpage
+Database
+SQL
+Will hold the data we create
+Memory allocation
+Special Features
+Matlab or Python connection
+For modeling and data formation
+Interactive inkjet processor
+Type in the type of material
+Upload a design
+The printer processes the data and creates data explaining
+Expansion
+Overtime after gaining more knowledge
+Creating an app
+Mobile friendly interactive processing
+Creating an AI or tailoring an AI to take commands and process data to the printer directly

@@ -4,11 +4,13 @@ const records={
  robots:['LEGO builds & circuits','UIW • Hardware','Super Castor Bot, design references and a circuit board from the lab.','archive/castor.jpg'],
  nexys:['Nexys FPGA','UTSA • Digital systems','Two board demos and signal diagrams from my Verilog labs.','archive/nexys-8.jpg'],
  logic:['Logic Design','UTSA • Circuits','Nine wiring diagrams for adders, gates and memory circuits.','archive/logic-1-1.jpg'],
- cad:['AutoCAD projects','UIW • Graphics','Explore four drawings and two templates in their original DWG format.','archive/cad-0.png'],
- nanotech:['Nanotechnology','UTSA • Research','Nanoparticle synthesis, Web Print and three lab safety certificates.','archive/safety-1.jpg'],
+ cad:['AutoCAD projects','UIW • Graphics','Anglerfish lamp study, four drawings and two original templates.','archive/angler-alt.jpg'],
+ nanotech:['Nanotechnology','UTSA • Research','Lab notes, two research reports, Web Print and safety training.','archive/safety-1.jpg'],
  'school-code':['School code','GitHub • Programming','Five code collections and a board constraints file from class.'],
  certificates:['SoloLearn','Course certificates','23 certificates across programming, web development, data and AI.'],
- coursework:['Completed classes','UIW & UTSA','Selected courses in engineering, computing and mathematics.']
+ coursework:['Completed classes','UIW & UTSA','Engineering, computing, dual credit and general education.'],
+ invaders:['Alien Invaders','Embedded systems','USB controller, game footage and Verilog from my FPGA coursework.'],
+ amazon:['Amazon SAT1','Operations • 2020–2023','I coached stowers and balanced the supply of small and large items across two floors.','archive/stow.jpg']
 }
 const covers=Object.fromEntries(Object.values(records).map(([n,,,src])=>[n,src]))
 function recordTile(id){const [name,tag,body]=records[id];return [name,tag,body,2,body,id]}
@@ -50,7 +52,9 @@ function openEvidence(id){
   [['Full adder','Half adder'],['Inverter','Three-input NAND / AND','Two-input NOR / OR'],['SR latch','T flip-flop','D flip-flop','Gated D latch']].map((list,i)=>heading('Lab '+(i+1))+grid(list.map((t,j)=>photo('logic-'+(i+1)+'-'+(j+1)+'.jpg',t,'archive/wiring-'+(i+1)+'.pdf#page='+(j+1))))).join('')
   break
  case 'cad':
-  body='<p>These are the previews saved inside my AutoCAD files. Open the original DWGs in a CAD viewer to inspect the full geometry.</p>'+grid(['Archetype Blueprint 3','Blueprint 2','Electric Blueprint','Project 3','Fall 2016 template','Spring 2017 template'].map((t,i)=>'<div>'+photo('cad-'+i+'.png',t)+'<div class="sub">Saved '+['21 Mar 2017','1 Nov 2016','10 May 2026','8 May 2017','13 Sep 2016','20 Feb 2017'][i]+'</div><a download href="archive/drawing-'+i+'.dwg">Download DWG ↓</a></div>'))+'<p>All six files list September 13, 2016 as their creation date. That shared date may come from the template. The dates above are the last saves recorded in each file.</p>'
+  body=heading('Anglerfish lamp')+photo('angler-alt.jpg','Anglerfish lamp · UIW project image')+
+  '<p>My lamp project used the anglerfish’s lure as the light source. The curved support puts the bulb out in front of the jaws, while the open ribs let light through the body.</p>'+
+  heading('AutoCAD drawings and templates')+'<p>These are the previews saved inside my AutoCAD files. Open the original DWGs in a CAD viewer to inspect the full geometry.</p>'+grid(['Archetype Blueprint 3','Blueprint 2','Electric Blueprint','Project 3','Fall 2016 template','Spring 2017 template'].map((t,i)=>'<div>'+photo('cad-'+i+'.png',t)+'<div class="sub">Saved '+['21 Mar 2017','1 Nov 2016','10 May 2026','8 May 2017','13 Sep 2016','20 Feb 2017'][i]+'</div><a download href="archive/drawing-'+i+'.dwg">Download DWG ↓</a></div>'))+'<p>All six files list September 13, 2016 as their creation date. That shared date may come from the template. The dates above are the last saves recorded in each file.</p>'
   break
  case 'nanotech':
   body=heading('Undergraduate research at UTSA')+'<p>I helped synthesize nanoparticles and maintained a microfabrication lab website. When the site kept losing edits, I built a second site so I could demonstrate the problem to my professor.</p>'+
@@ -58,6 +62,13 @@ function openEvidence(id){
   heading('Lab participation')+'<p>Dr. Ruyan Guo confirmed my time in her lab in 2018. UTSA’s Engineering Student Success Center also asked me to sign off on my undergraduate research stipends.</p>'+
   heading('Research group milestone')+'<p>UTSA reported a Guinness World Record for the smallest medical robot, developed by Soutik Betal under Dr. Ruyan Guo and Dr. Amar S. Bhalla. My role was undergraduate lab support. I did not work directly with Betal.</p>'+
   link('https://news.utsa.edu/2018/08/utsa-enters-guinness-world-records-with-smallest-medical-robot/','Read UTSA’s announcement')+
+  heading('Research reports')+
+  '<p>I collected my reading and seminar notes into two reports. They cover my studies and project planning, including research by other teams.</p>'+
+  file('nano-applications.pdf','Nanotechnology applications · 14 source documents · PDF')+
+  file('lab-methods.pdf','Research seminars and laboratory methods · PDF')+
+
+  heading('From my notebooks')+'<p>These plain-text transcripts preserve the shorthand in my files. The laser notes are historical coursework. Contact details have been removed.</p>'+
+  grid([['mapping','Bionanoparticles and 2D mapping'],['materials','Ned Thomas seminar · materials under extreme conditions'],['colloid','Triphasic colloids and light scattering'],['laser','Laser safety training notes'],['microfabrication','Web Print design outline'],['bibliography','Reading list · February 2018']].map(([n,t])=>file(n+'.txt',t)))+
   heading('Lab safety training · June 6, 2018')+grid(['SA 401 · Hazardous Waste Generator Training','SA 443.01 · Hazard Communications & Laboratory Safety','SA 465 · Laser Safety'].map((t,i)=>photo('safety-'+i+'.jpg',t)))
   break
  case 'school-code':
@@ -66,8 +77,31 @@ function openEvidence(id){
  case 'certificates':
   body=file('sololearn.pdf','Open all 23 course certificates · PDF')+'<p>Select a course to open its page in the collection.</p>'+[['Python',16,22,12,15,13,14],['Data and AI',4,5,10,6,17,19],['Web development',7,2,8,21,11],['Other languages',3,1,0,9,18,20]].map(([t,...ids])=>heading(t)+grid(ids.map(i=>file('sololearn.pdf#page='+(i+1),courses[i])))).join('')
   break
+ case 'invaders':
+  body='<figure><video controls playsinline preload="metadata" src="archive/invaders.mp4" aria-label="Alien Invaders game on a classroom monitor"></video><figcaption>Classroom game demonstration · 13 seconds</figcaption></figure>'+
+  heading('USB controller')+'<p>I soldered and programmed a microcontroller board to move a shooter with buttons or directional hand movements. It connected to the computer over USB. I adapted an existing game for the project.</p>'+
+  flow('How I controlled the game','Buttons or directional sensor input','Hand-soldered microcontroller board','USB → game movement')+heading('FPGA game files · December 2018')+
+  '<p>In my Digital Systems Design archive, Space.v checks the left and right buttons and keeps the ship inside the screen. The USB interface code is missing, so these files document the FPGA work separately.</p>'+
+  '<pre><code>if(btnL) begin\n  spaceshipX &lt;= (spaceshipX &gt; 11)?\n    (spaceshipX - 10&#39;d1):spaceshipX;\nend</code></pre>'+
+  '<p>Archived coursework based on existing game code. The files are excerpts of the project and do not include a complete build.</p>'+
+  grid(['Space','Image','hsync','V_sync'].map(n=>file(n+'.v.txt',n+'.v · Verilog')))+file('space.xdc','VGA constraints · XDC')+
+  link('https://github.com/nikkatsa7/SpaceInvadersFpgaGame','FPGA reference saved with my project · nikkatsa7')
+  break
+ case 'amazon':
+  body=heading('Team lead duties · March 2020 – March 2023')+
+  '<p>I worked in stowing, receiving and inventory replenishment. Regular stow handled a wider range of item sizes. Trans stow focused on smaller items, so the hourly targets were different.</p>'+
+  '<table class="rates"><caption>Items per hour · from my records and recollection</caption><thead><tr><th>Stow</th><th>Target</th><th>Average</th><th>Peak</th></tr></thead><tbody><tr><th>Regular</th><td>105</td><td>500+</td><td>900</td></tr><tr><th>Trans</th><td>300</td><td>1,000+</td><td>1,100+</td></tr></tbody></table>'+
+  '<p>My quality scores were usually 100%, with a low of 95%. The station photo captures a single reading.</p>'+
+  grid([photo('stow.jpg','Stow station · rate display'),photo('reward.jpg','Avenue Bucks · $1 reward')])+
+  heading('Keeping stations supplied')+
+  '<p>I sorted totes by item size so stowers could place smaller items quickly without getting stuck on a bulky piece. While replenishing stations, I checked each person’s pace and the mix of items left in their totes. That helped me distribute the next load before anyone ran out.</p>'+
+  heading('Coaching the team')+
+  '<p>I helped coworkers practice the sequence while maintaining accuracy. When I earned break-room rewards, I sometimes passed them on to the teammates who had improved the most.</p>'
+  break
  case 'coursework':
-  body='<p>Selected completed coursework from my undergraduate studies. I earned 93 total credits, including dual credit through Alamo Colleges.</p>'+group('University of the Incarnate Word',['Introduction to Engineering','Engineering Graphics','Engineering Design CAD II','Statics and Dynamics','Applied Probability and Statistics for Engineers','Physics I and II with labs'])+group('University of Texas at San Antonio',['Computer Programming with Engineering Applications','Introduction to Computer Programming II','Discrete Mathematical Structures','Logic Design and Logic Design Lab','Network Theory','Digital Systems Design','Linear Algebra','General Chemistry I'])
+  body='<p>Selected completed coursework from my undergraduate studies. I earned 93 total credits, including dual credit through Alamo Colleges.</p>'+group('Alamo Colleges · 6 dual-credit hours',['Freshman Composition I · WRC 1013 · 3 hours','Freshman Composition II · WRC 1023 · 3 hours'])+
+  group('Communication, humanities and social sciences',['Public Speaking and World Literature','U.S. History through the Civil War and Texas History','Introduction to American Politics and Macroeconomics','Academic Inquiry'])+
+  group('University of the Incarnate Word',['Introduction to Engineering','Engineering Graphics','Calculus I and II (credit awarded)','Engineering Design CAD II','Statics and Dynamics','Applied Probability and Statistics for Engineers','Physics I and II with labs'])+group('University of Texas at San Antonio',['Computer Programming with Engineering Applications','Introduction to Computer Programming II','Discrete Mathematical Structures','Logic Design and Logic Design Lab','Network Theory','Digital Systems Design','Linear Algebra','Basic Chemistry and General Chemistry I','Electrical and Computer Engineering Lab I'])
  }
  openPanel(name,'<div class="evidence"><small>'+tag+'</small>'+body+'</div>')
 }
@@ -78,4 +112,5 @@ for(const [id,[name,tag,description,img]] of Object.entries(records)){
  b.onclick=()=>openEvidence(id)
  $('#shelf').append(b)
 }
+$('#sat1').onclick=()=>openEvidence('amazon')
 if(Object.hasOwn(records,location.hash.slice(1)))openEvidence(location.hash.slice(1))

@@ -1,0 +1,52 @@
+`timescale 1ns / 1ps
+//////////////////////////////////////////////////////////////////////////////////
+// Company: 
+// Engineer: 
+// 
+// Create Date: 12/05/2018 11:37:29 AM
+// Design Name: 
+// Module Name: Image
+// Project Name: 
+// Target Devices: 
+// Tool Versions: 
+// Description: 
+// 
+// Dependencies: 
+// 
+// Revision:
+// Revision 0.01 - File Created
+// Additional Comments:
+// 
+//////////////////////////////////////////////////////////////////////////////////
+
+reg [7:0] mem_array1 [0:99];  // 100 byte array
+ 
+initial $readmemh ("alien.coe", mem_array1);
+
+reg [7:0] mem_array2 [0:99];  // 100 byte array
+ 
+initial $readmemh ("alien2.coe", mem_array2);
+
+reg [7:0] mem_array3 [0:99];  // 100 byte array
+ 
+initial $readmemh ("alien3.coe", mem_array3);
+
+reg [7:0] mem_array4 [0:99];  // 100 byte array
+ 
+initial $readmemh ("gameover.coe", mem_array4);
+
+reg [7:0] mem_array5 [0:99];  // 100 byte array
+ 
+initial $readmemh ("space.coe", mem_array5);
+
+reg [7:0] mem_array6 [0:99];  // 100 byte array
+ 
+initial $readmemh ("spaceship.coe", mem_array6);
+
+reg [7:0] mem_array7 [0:99];  // 100 byte array
+ 
+initial $readmemh ("spaveinvaders.coe", mem_array7);
+
+reg [7:0] mem_array8 [0:99];  // 100 byte array
+ 
+initial $readmemh ("win.coe", mem_array8);

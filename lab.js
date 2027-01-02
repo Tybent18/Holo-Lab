@@ -9,10 +9,10 @@ const group=[
 ['Education','Coursework & certificates','Classes, code and SoloLearn',4]]
 const project=(j,model)=>[projects[j][0],projects[j][1],projects[j][2],model,projects[j][4]+' '+projects[j][5],j]
 const sets=[
-[project(1,0),['USB game controller','Embedded systems','I soldered and programmed a controller with buttons and directional sensor input.',2,'I adapted existing arcade code and connected the controller over USB. The original interface code is missing, so I can describe its behavior but can’t reproduce the exact sensor configuration.'],recordTile('nexys'),recordTile('logic'),recordTile('robots'),recordTile('cad')],
+[project(1,0),recordTile('invaders'),recordTile('nexys'),recordTile('logic'),recordTile('robots'),recordTile('cad')],
 [project(2,5),project(3,1),project(5,4),project(6,6),recordTile('nanotech')],
 [project(0,2),project(4,4),project(7,4),recordTile('school-code')],
-[...document.querySelectorAll('#history details')].map((d,j)=>[['Aetna','Amazon SAT1','UTSA research','Engineering studies'][j],d.querySelector('small').textContent,['I helped members navigate benefits, handling over 1,000 calls in a typical month.','I used station rates and inventory mix to balance workloads across two floors.','I worked on a lab website and presented Web Print in summer 2018.','My coursework spanned mechatronics, computer engineering and robotics.'][j],j+1,d.querySelector('p').textContent]),
+[...document.querySelectorAll('#history details')].map((d,j)=>j===1?recordTile('amazon'):[['Aetna','Amazon SAT1','UTSA research','Engineering studies'][j],d.querySelector('small').textContent,['I helped members navigate benefits, handling over 1,000 calls in a typical month.','I used station rates and inventory mix to balance workloads across two floors.','I worked on a lab website and presented Web Print in summer 2018.','My coursework spanned mechatronics, computer engineering and robotics.'][j],j+1,d.querySelector('p').textContent]),
 [recordTile('coursework'),recordTile('certificates'),recordTile('school-code')]]
 let current=-1,deck=group,pos=0,aim=0,time=0,stop=matchMedia('(prefers-reduced-motion: reduce)').matches,drag=null,swiped=false,tiles=[],w,h,W,stamp=0
 const mod=(x,n)=>(x%n+n)%n,idx=()=>mod(aim,deck.length),el=(tag,parent,str)=>{let e=document.createElement(tag);if(str)e.textContent=str;parent.append(e);return e}
