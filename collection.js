@@ -5,7 +5,7 @@ const records={
  nexys:['Nexys FPGA','UTSA • Digital systems','Two board demos and signal diagrams from my Verilog labs.','archive/nexys-8.jpg'],
  logic:['Logic Design','UTSA • Circuits','Nine wiring diagrams for adders, gates and memory circuits.','archive/logic-1-1.jpg'],
  cad:['AutoCAD projects','UIW • Graphics','Anglerfish lamp study, four drawings and two original templates.','archive/angler-alt.jpg'],
- nanotech:['Nanotechnology','UTSA • Research','Lab notes, two research reports, Web Print and safety training.','archive/safety-1.jpg'],
+ nanotech:['Nanotechnology','UTSA • Research','Ink Lab assistants, Web Print, 13 reading topics and lab safety.','archive/safety-1.jpg'],
  'school-code':['School code','GitHub • Programming','Five code collections and a board constraints file from class.'],
  certificates:['SoloLearn','Course certificates','23 certificates across programming, web development, data and AI.'],
  coursework:['Completed classes','UIW & UTSA','Engineering, computing, dual credit and general education.'],
@@ -57,8 +57,18 @@ function openEvidence(id){
   heading('AutoCAD drawings and templates')+'<p>These are the previews saved inside my AutoCAD files. Open the original DWGs in a CAD viewer to inspect the full geometry.</p>'+grid(['Archetype Blueprint 3','Blueprint 2','Electric Blueprint','Project 3','Fall 2016 template','Spring 2017 template'].map((t,i)=>'<div>'+photo('cad-'+i+'.png',t)+'<div class="sub">Saved '+['21 Mar 2017','1 Nov 2016','10 May 2026','8 May 2017','13 Sep 2016','20 Feb 2017'][i]+'</div><a download href="archive/drawing-'+i+'.dwg">Download DWG ↓</a></div>'))+'<p>All six files list September 13, 2016 as their creation date. That shared date may come from the template. The dates above are the last saves recorded in each file.</p>'
   break
  case 'nanotech':
+  const ink=(path,title)=>link('https://github.com/Tybent18/intelligent-dev-assistant/blob/main/'+path,title)
+
   body=heading('Undergraduate research at UTSA')+'<p>I helped synthesize nanoparticles and maintained a microfabrication lab website. When the site kept losing edits, I built a second site so I could demonstrate the problem to my professor.</p>'+
   heading('Web Print · summer 2018')+'<p>My presentation followed a web request from the form a researcher fills out to the PHP and SQL behind it. I also explored how a voice assistant could help labs track nano-ink orders.</p>'+
+  heading('Ink Lab assistants · Python')+
+  '<p>Which labs need ink, and how much should we send? I explored that question in a series of prototypes using simulated inventory.</p>'+
+  '<p>In the chatbot example, Lab A starts with 20 units and uses 12. That leaves 8, below the 10-unit threshold. The assistant recommends 7 more to restore the stock to 15, including a 5-unit buffer.</p>'+
+  grid([ink('proto_nano_assistant/proto_nano_inv.py','Inventory and reorder rules'),ink('intermediate_nano_assistant/data_recom.py','Usage history and chatbot'),ink('nano_swarm_assistant/lab_sim.py','Multi-lab stock simulation'),ink('full_assist_RL_agent/historical_environment.py','Distribution model with history')])+
+  heading('Nanotechnology reading notes · 2018')+
+  '<p>Read the full text of my 13 topic files, including the original tables and bibliography. The notes include excerpts from UnderstandingNano.com and cover research by other teams.</p>'+
+  file('nanotechnology.html','Browse all 13 topics and the bibliography')+
+  grid([file('nanotechnology.html#electronics','Electronics'),file('nanotechnology.html#sensors','Sensors'),file('nanotechnology.html#batteries','Batteries'),file('nanotechnology.html#water-quality','Water quality')])+
   heading('Lab participation')+'<p>Dr. Ruyan Guo confirmed my time in her lab in 2018. UTSA’s Engineering Student Success Center also asked me to sign off on my undergraduate research stipends.</p>'+
   heading('Research group milestone')+'<p>UTSA reported a Guinness World Record for the smallest medical robot, developed by Soutik Betal under Dr. Ruyan Guo and Dr. Amar S. Bhalla. My role was undergraduate lab support. I did not work directly with Betal.</p>'+
   link('https://news.utsa.edu/2018/08/utsa-enters-guinness-world-records-with-smallest-medical-robot/','Read UTSA’s announcement')+
