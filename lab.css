@@ -20,3 +20,17 @@ body{overflow-x:hidden}
 #lab dialog,dialog{background:linear-gradient(135deg,#0c2b38f7,#071424fa);box-shadow:0 0 65px #0de6ef27,inset 0 0 36px #22dfff0c;border-color:#4aafbd}
 dialog::backdrop{backdrop-filter:blur(6px)}
 @media(max-width:680px){#lab{margin-inline:-5vw}#stage{height:373px}.deep .tile i{font-size:14px}.tile small{letter-spacing:1px}}
+
+.hiveStudy{line-height:1.5;font-size:16px}
+.hiveStudy h3{margin:1.3em 0 .45em;color:#f4f9ff;font-size:1.2em;line-height:1.25}
+.hiveStudy p{margin:.7em 0 1em;color:#d4e5f6;font-size:1em}
+.hiveStudy .launchHive{display:flex;justify-content:space-between;align-items:center;border-radius:10px;padding:13px 16px;background:#ffd17b;color:#091a27;font-weight:750;text-decoration:none}
+.hiveStudy .launchHive:hover{background:#ffdfaa}
+.hiveStudy figure{margin:16px 0;padding:16px;border:1px solid #365368;border-radius:12px;background:#071724}
+.hiveStudy figcaption{font-size:14px;color:#b4cfe0;margin-bottom:10px}
+.hiveStudy .fine{font-size:14px;color:#b5cbdc;margin:.6em 0 0}
+.hiveStudy .hiveRow{display:grid;grid-template-columns:42px minmax(0,1fr) 32px;align-items:center;gap:10px;font-variant-numeric:tabular-nums;padding:5px 0}
+.hiveRow div{border-radius:8px;background:#21394e}
+.hiveRow i{display:block;border-radius:8px;height:9px;background:#6ce6d7}
+.hiveRow:nth-of-type(2) i{background:#ffd17b}
+.hiveRow b{text-align:right}

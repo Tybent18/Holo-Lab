@@ -26,7 +26,7 @@ function show(g=-1,start=0){
  tiles=deck.map(([name,label,text,m,more,j],i)=>{
  let b=el('button',ring);b.className='tile';let col=colors[g<0?i:mod(g+i,5)];b.style.setProperty('--rgb',col);b.style.setProperty('--glow','rgb('+col+')')
  el('small',b,label);let c=el('canvas',b);c.width=520;c.height=300;c.setAttribute('aria-hidden','true')
- el('b',b,name);el('i',b,text);el('em',b,g<0?'Explore section':j===1?'Watch demo':more?'View details':'Read concept')
+ el('b',b,name);el('i',b,text);el('em',b,g<0?'Explore section':name==='Drone Hive'?'Explore simulation':j===1?'Watch demo':more?'View details':'Read concept')
  b.onclick=ev=>{if(swiped&&ev.detail)return;if(g<0)show(i);else if(i!==idx())go(i);else activate()}
  let d=el('button',dots);d.setAttribute('aria-label','Rotate to '+name);d.onclick=()=>go(i)
  return {b,c,m,col}
