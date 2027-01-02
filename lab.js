@@ -1,19 +1,19 @@
 (()=>{
 const lab=$('#lab'),stage=$('#stage'),ring=$('#ring'),floor=$('#floor'),dots=$('#dots'),tabs=[...document.querySelectorAll('.modes button')],motion=$('#motion')
-const names=['Robotics','Research','Software','Experience','Concepts'],models=[0,1,2,3,4],colors=['94,255,226','110,193,255','176,150,255','255,184,110','109,229,255']
+const names=['Robotics','Research','Software','Experience','Education'],models=[0,1,2,3,4],colors=['94,255,226','110,193,255','176,150,255','255,184,110','109,229,255']
 const group=[
 ['Robotics','Hardware & control','EV3, embedded C and digital logic',0],
 ['Research','Simulation lab','Decisions, memory and swarms',1],
 ['Software','Developer tools','Debugging and media production',2],
 ['Experience','Field notes','Service, operations and research',3],
-['Concepts','Education design','From Starlore to Rhinehart',4]]
+['Education','Coursework & certificates','Classes, code and SoloLearn',4]]
 const project=(j,model)=>[projects[j][0],projects[j][1],projects[j][2],model,projects[j][4]+' '+projects[j][5],j]
 const sets=[
-[project(1,0),['USB game controller','Embedded systems','I soldered and programmed a controller with buttons and directional sensor input.',2,'I adapted existing arcade code and connected the controller over USB. The original interface code is missing, so I can describe its behavior but can’t reproduce the exact sensor configuration.'],['Nexys FPGA','Digital logic','I programmed logic gates and demonstrated their outputs on a physical board.',3,'In a separate logic design lab I calculated circuit behavior and my partner rendered the wiring diagrams. My microcomputer coursework also covered digital pins, analog input and serial output.']],
-[project(2,5),project(3,1),project(5,4),project(6,6)],
-[project(0,2),project(4,4),project(7,4)],
+[project(1,0),['USB game controller','Embedded systems','I soldered and programmed a controller with buttons and directional sensor input.',2,'I adapted existing arcade code and connected the controller over USB. The original interface code is missing, so I can describe its behavior but can’t reproduce the exact sensor configuration.'],recordTile('nexys'),recordTile('logic'),recordTile('robots'),recordTile('cad')],
+[project(2,5),project(3,1),project(5,4),project(6,6),recordTile('nanotech')],
+[project(0,2),project(4,4),project(7,4),recordTile('school-code')],
 [...document.querySelectorAll('#history details')].map((d,j)=>[['Aetna','Amazon SAT1','UTSA research','Engineering studies'][j],d.querySelector('small').textContent,['I helped members navigate benefits, handling over 1,000 calls in a typical month.','I used station rates and inventory mix to balance workloads across two floors.','I worked on a lab website and presented Web Print in summer 2018.','My coursework spanned mechatronics, computer engineering and robotics.'][j],j+1,d.querySelector('p').textContent]),
-[['Starlore','Daycare','Exploration badges give children credit for trying something new.',1],['Evergrove Academy','Elementary','Badges track progress as students demonstrate skills at each grade level.',4],['Silverleaf Academia','Middle school','Student houses connect identity to interests like mathematics and science.',2],['Fablecroft Institute','High school','Students work to restore privileges after breaking school rules.',3],['Rhinehart University','University','Thunder Camp introduces students to mentors. Signal Path focuses on coding.',4],['Lazy Math Basic','Launch plan','Start with one subject and test whether learners come back before expanding.',6]]]
+[recordTile('coursework'),recordTile('certificates'),recordTile('school-code')]]
 let current=-1,deck=group,pos=0,aim=0,time=0,stop=matchMedia('(prefers-reduced-motion: reduce)').matches,drag=null,swiped=false,tiles=[],w,h,W,stamp=0
 const mod=(x,n)=>(x%n+n)%n,idx=()=>mod(aim,deck.length),el=(tag,parent,str)=>{let e=document.createElement(tag);if(str)e.textContent=str;parent.append(e);return e}
 names.forEach((n,i)=>el('button',$('#shortcuts'),n).onclick=()=>show(i))
@@ -26,12 +26,12 @@ function show(g=-1,start=0){
  tiles=deck.map(([name,label,text,m,more,j],i)=>{
  let b=el('button',ring);b.className='tile';let col=colors[g<0?i:mod(g+i,5)];b.style.setProperty('--rgb',col);b.style.setProperty('--glow','rgb('+col+')')
  el('small',b,label);let c
- if(demos[name]){
+ if(demos[name]||covers[name]){
   const img=el('img',b)
-  img.src='previews/'+demos[name][0]+'.jpg'
+  img.src=covers[name]||'previews/'+demos[name][0]+'.jpg'
   img.alt='';img.draggable=false;img.className='tileDemo'
  }else{c=el('canvas',b);c.width=520;c.height=300;c.setAttribute('aria-hidden','true')}
- el('b',b,name);el('i',b,text);el('em',b,g<0?'Explore section':name==='Drone Hive'?'Explore simulation':name==='Obsidian Arcade'?'Watch arcade demo':j===1?'Watch demo':more?'View details':'Read concept')
+ el('b',b,name);el('i',b,text);el('em',b,g<0?'Explore section':name==='Drone Hive'?'Explore simulation':name==='Obsidian Arcade'?'Watch arcade demo':j===1?'Videos & slides':'View details')
  b.onclick=ev=>{if(swiped&&ev.detail)return;if(g<0)show(i);else if(i!==idx())go(i);else activate()}
  let d=el('button',dots);d.setAttribute('aria-label','Rotate to '+name);d.onclick=()=>go(i)
  return {b,c,m,col}
@@ -39,8 +39,9 @@ function show(g=-1,start=0){
 }
 function activate(){let [n,l,s,m,p,j]=deck[idx()]
  if(current<0)return show(idx())
+ if(typeof j==='string')return openEvidence(j)
  if(j!=null){filter='All';render();$('.grid').children[j].click();return}
- openPanel(n,'<small>'+l+'</small><p>'+s+'</p><p>'+(p||$('#ideas details'+(idx()===5?':last-of-type':':first-of-type')+' p').textContent)+'</p>')}
+ openPanel(n,'<small>'+l+'</small><p>'+s+'</p><p>'+(p||'')+'</p>')}
 function go(i){let n=deck.length;turn(mod(i-idx()+n/2,n)-n/2)}
 function turn(delta){aim+=delta;highlight();if(stop)pos=aim;layout()}
 function highlight(){tiles.forEach(({b},i)=>{b.classList.toggle('lit',i===idx());b.tabIndex=i===idx()?0:-1;dots.children[i].classList.toggle('active',i===idx());dots.children[i].setAttribute('aria-pressed',i===idx())});$('#announce').textContent=deck[idx()][0]}

@@ -1,0 +1,81 @@
+// Shared by the holographic carousel and the flat project archive.
+const records={
+ 'rush-hour':['Rush Hour','UIW • Robotics','One classroom demo, four linked videos and the 14-slide presentation.','cart.jpg'],
+ robots:['LEGO builds & circuits','UIW • Hardware','Super Castor Bot, design references and a circuit board from the lab.','archive/castor.jpg'],
+ nexys:['Nexys FPGA','UTSA • Digital systems','Two board demos and signal diagrams from my Verilog labs.','archive/nexys-8.jpg'],
+ logic:['Logic Design','UTSA • Circuits','Nine wiring diagrams for adders, gates and memory circuits.','archive/logic-1-1.jpg'],
+ cad:['AutoCAD projects','UIW • Graphics','Explore four drawings and two templates in their original DWG format.','archive/cad-0.png'],
+ nanotech:['Nanotechnology','UTSA • Research','Nanoparticle synthesis, Web Print and three lab safety certificates.','archive/safety-1.jpg'],
+ 'school-code':['School code','GitHub • Programming','Five code collections and a board constraints file from class.'],
+ certificates:['SoloLearn','Course certificates','23 certificates across programming, web development, data and AI.'],
+ coursework:['Completed classes','UIW & UTSA','Selected courses in engineering, computing and mathematics.']
+}
+const covers=Object.fromEntries(Object.values(records).map(([n,,,src])=>[n,src]))
+function recordTile(id){const [name,tag,body]=records[id];return [name,tag,body,2,body,id]}
+const courses=["C#", "C++", "CSS", "C", "Data Analytics with AI", "Data Science", "Ethical AI Foundations", "HTML", "JavaScript", "Java", "Machine Learning for Beginners", "PHP", "Python Core", "Python Data Structures", "Python Developer", "Python Intermediate", "Python for Beginners", "Research with AI", "Ruby", "SQL", "Swift 4", "jQuery", "Python 3 Tutorial"]
+function openEvidence(id){
+ const [name,tag]=records[id]
+ const link=(url,title)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+title+' ↗</a>'
+ const file=(f,t)=>link('archive/'+f,t)
+ const photo=(f,t,url='archive/'+f)=>link(url,'<img loading="lazy" src="archive/'+f+'" alt="'+t+'">'+t)
+ const grid=items=>'<div class="gallery">'+items.join('')+'</div>'
+ const heading=t=>'<h3>'+t+'</h3>'
+ const clip=(f,t)=>'<figure><video playsinline preload="none" controls poster="'+f+'.jpg" src="'+f+'.mp4" aria-label="'+t+'"></video><figcaption>'+t+'</figcaption></figure>'
+ const group=(title,items)=>heading(title)+'<ul>'+items.map(t=>'<li>'+t+'</li>').join('')+'</ul>'
+ const flow=(title,...steps)=>'<figure class="flow"><figcaption>'+title+'</figcaption>'+steps.map(t=>'<span>'+t+'</span>').join('<b aria-hidden="true">↓</b>')+'</figure>'
+ let body=''
+ switch(id){
+ case 'rush-hour':
+  body=clip('cart','Classroom test • obstacle response')+'<p>'+projects[1][2]+' '+projects[1][4]+'</p>'+heading('Rush Hour presentation')+
+  file('rush-hour.pdf','View all 14 slides · PDF')+file('rush-hour.pptx','PowerPoint copy · linked slide images')+
+  heading('Videos linked in the slides')+'<p>These open on YouTube. Availability depends on the original uploads.</p>'+
+  grid([[8,'Test and evaluate','e85DAF7Sfgk'],[11,'Storyboard','SL6xwk6Rqw8'],[13,'Reflection I','7DPOkU5URIE'],[14,'Reflection II','hGgYVoKNPGI']].map(([n,t,v])=>n>11?link('https://www.youtube.com/watch?v='+v,n+' · '+t):photo('slide-'+n+'.jpg',n+' · '+t,'https://www.youtube.com/watch?v='+v)))+heading('Technical notes')+'<p>'+projects[1][5]+'</p>'
+  break
+ case 'robots':
+  body=heading('Super Castor Bot')+'<p>My team explored how to move a load with a LEGO robot. We changed the build and tested how it handled the extra weight.</p>'+
+  grid([photo('castor.jpg','Chassis and caster'),photo('build.jpg','Classroom build')])+heading('Design references')+
+  '<p>These examples from the project decks and standalone files show configurations we studied, including a gripper and several drive layouts.</p>'+
+  grid(['model','model2','grip','design','guide'].map((f,i)=>photo(f+'.jpg',['Caster assembly','Ball gripper','Upright build','Low chassis','Front assembly'][i])))+
+  link('https://www.nxtprograms.com/projects2.html','NXT Programs · project reference')+heading('UIW electronics lab')+photo('circuit.jpg','Circuit board on the lab bench · February 2017')
+  break
+ case 'nexys':
+  body=grid([clip('archive/nexys-7','Board test I · LED outputs'),clip('archive/nexys-8','Board test II · switch input')])+
+  heading('Inside the FPGA')+'<p>I programmed logic on a Nexys board. These diagrams trace two surviving Verilog exercises. The clips document the hardware separately.</p>'+
+  grid([flow('Practicum · direct output','Eight switches','LED = SW','Eight LEDs'),flow('Practicum · display','Two 4-bit groups','Digit decoder','Multiplexed display')])+
+  flow('Lab 7 · state machine','Current state q1, q0 + inputs X3, X2, X1','5-bit address → 32 × 5 ROM','Bits 4–2 → Z3, Z2, Z1<br>Bits 1–0 → next state q1, q0 ↺')+
+  '<p>In a separate VGA exercise I assigned the clock to Y9 and horizontal and vertical sync to AA19 and Y19.</p>'+file('space.xdc','View VGA pin assignments · XDC')
+  break
+ case 'logic':
+  body='<p>I calculated the circuit behavior. My lab partner Joshua Ramirez rendered the wiring diagrams. Select any drawing to open the corresponding lab PDF.</p>'+
+  [['Full adder','Half adder'],['Inverter','Three-input NAND / AND','Two-input NOR / OR'],['SR latch','T flip-flop','D flip-flop','Gated D latch']].map((list,i)=>heading('Lab '+(i+1))+grid(list.map((t,j)=>photo('logic-'+(i+1)+'-'+(j+1)+'.jpg',t,'archive/wiring-'+(i+1)+'.pdf#page='+(j+1))))).join('')
+  break
+ case 'cad':
+  body='<p>These are the previews saved inside my AutoCAD files. Open the original DWGs in a CAD viewer to inspect the full geometry.</p>'+grid(['Archetype Blueprint 3','Blueprint 2','Electric Blueprint','Project 3','Fall 2016 template','Spring 2017 template'].map((t,i)=>'<div>'+photo('cad-'+i+'.png',t)+'<div class="sub">Saved '+['21 Mar 2017','1 Nov 2016','10 May 2026','8 May 2017','13 Sep 2016','20 Feb 2017'][i]+'</div><a download href="archive/drawing-'+i+'.dwg">Download DWG ↓</a></div>'))+'<p>All six files list September 13, 2016 as their creation date. That shared date may come from the template. The dates above are the last saves recorded in each file.</p>'
+  break
+ case 'nanotech':
+  body=heading('Undergraduate research at UTSA')+'<p>I helped synthesize nanoparticles and maintained a microfabrication lab website. When the site kept losing edits, I built a second site so I could demonstrate the problem to my professor.</p>'+
+  heading('Web Print · summer 2018')+'<p>My presentation followed a web request from the form a researcher fills out to the PHP and SQL behind it. I also explored how a voice assistant could help labs track nano-ink orders.</p>'+
+  heading('Lab participation')+'<p>Dr. Ruyan Guo confirmed my time in her lab in 2018. UTSA’s Engineering Student Success Center also asked me to sign off on my undergraduate research stipends.</p>'+
+  heading('Research group milestone')+'<p>UTSA reported a Guinness World Record for the smallest medical robot, developed by Soutik Betal under Dr. Ruyan Guo and Dr. Amar S. Bhalla. My role was undergraduate lab support. I did not work directly with Betal.</p>'+
+  link('https://news.utsa.edu/2018/08/utsa-enters-guinness-world-records-with-smallest-medical-robot/','Read UTSA’s announcement')+
+  heading('Lab safety training · June 6, 2018')+grid(['SA 401 · Hazardous Waste Generator Training','SA 443.01 · Hazard Communications & Laboratory Safety','SA 465 · Laser Safety'].map((t,i)=>photo('safety-'+i+'.jpg',t)))
+  break
+ case 'school-code':
+  body='<p>I started using GitHub in 2026. These collections organize programming practice by topic, including material from my studies.</p>'+['foundations-algorithms','oop-concepts','data-structures-practice','math-for-computing','practical-utilities'].map((r,i)=>link('https://github.com/Tybent18/'+r,['Foundations and algorithms','Object-oriented programming','Data structures','Math for computing','Practical utilities'][i])).join('')+heading('Microcomputer systems · Lab 8')+'<p>In this C lab, a blinking LED helped me check that the sensor program was still running. This excerpt from my coursework toggles the output each time the function runs.</p><pre><code>void RA5Blink(void) {\n    RA5 ^= 0x01;\n    __delay_ms(200);\n}</code></pre>'+heading('Digital systems coursework')+file('space.xdc','FPGA clock, reset and video pin constraints · XDC')
+  break
+ case 'certificates':
+  body=file('sololearn.pdf','Open all 23 course certificates · PDF')+'<p>Select a course to open its page in the collection.</p>'+[['Python',16,22,12,15,13,14],['Data and AI',4,5,10,6,17,19],['Web development',7,2,8,21,11],['Other languages',3,1,0,9,18,20]].map(([t,...ids])=>heading(t)+grid(ids.map(i=>file('sololearn.pdf#page='+(i+1),courses[i])))).join('')
+  break
+ case 'coursework':
+  body='<p>Selected completed coursework from my undergraduate studies. I earned 93 total credits, including dual credit through Alamo Colleges.</p>'+group('University of the Incarnate Word',['Introduction to Engineering','Engineering Graphics','Engineering Design CAD II','Statics and Dynamics','Applied Probability and Statistics for Engineers','Physics I and II with labs'])+group('University of Texas at San Antonio',['Computer Programming with Engineering Applications','Introduction to Computer Programming II','Discrete Mathematical Structures','Logic Design and Logic Design Lab','Network Theory','Digital Systems Design','Linear Algebra','General Chemistry I'])
+ }
+ openPanel(name,'<div class="evidence"><small>'+tag+'</small>'+body+'</div>')
+}
+for(const [id,[name,tag,description,img]] of Object.entries(records)){
+ const b=document.createElement('button')
+ b.innerHTML=(img?'<img class="thumb" loading="lazy" alt="" src="'+img+'">':'')+'<span class="body"><small>'+tag+'</small><b>'+name+' ↗</b><em>'+description+'</em></span>'
+ b.className='card'
+ b.onclick=()=>openEvidence(id)
+ $('#shelf').append(b)
+}
+if(Object.hasOwn(records,location.hash.slice(1)))openEvidence(location.hash.slice(1))

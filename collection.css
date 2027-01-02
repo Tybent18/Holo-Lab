@@ -1,0 +1,28 @@
+#archive h2{margin:12px 0}
+#shelf,.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#shelf{margin-top:26px}
+#shelf .card{border-radius:12px;background:linear-gradient(145deg,#102638,#091422);transition:transform .2s}
+#shelf .thumb{height:155px;object-fit:contain;background:#07101d}
+#shelf .body{padding:18px}
+#shelf b{font-size:21px}
+#shelf .card:hover,#shelf .card:focus-visible{border-color:var(--a)}
+.evidence{font-size:16px;color:#c7d6e4}
+.evidence h3{margin:24px 0 8px;color:white;font-size:19px;line-height:1.3}
+.evidence img{width:100%;max-height:310px;object-fit:contain;background:#050b12;border-radius:8px;display:block;margin-bottom:6px}
+.evidence a{font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.evidence a:hover{text-decoration:underline}
+.evidence figure{margin:15px 0 0;min-width:0}
+.evidence figcaption{font-size:14px;color:#b0cedb}
+.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 15px}
+.gallery img{height:145px}
+.gallery video{max-height:50vh}
+.gallery a{border-bottom:1px solid var(--b)}
+.flow{text-align:center;padding:12px;border:1px solid #345169;border-radius:12px;background:#061422}
+.flow span{display:block;background:#103041;border-radius:6px;padding:9px;color:#ebfaff;font-size:14px}
+.flow figcaption{margin-bottom:12px}
+.flow b{color:var(--a)}
+dialog:has(.evidence)>.row{position:sticky;top:-26px;padding:12px 0;background:#0e1929;z-index:1;gap:6px;margin-bottom:8px}
+dialog:has(.evidence) h2{font-size:clamp(21px,5vw,30px);overflow-wrap:anywhere}
+@media(max-width:850px){#shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#shelf{grid-template-columns:1fr}dialog:has(.evidence){padding:15px}dialog:has(.evidence)>.row{top:-15px;flex-direction:row;align-items:center;flex-wrap:nowrap}.gallery img{height:115px}.gallery:has(.flow){grid-template-columns:1fr}.gallery{column-gap:10px}.evidence a{font-size:14px}}
+.evidence pre{background:#05111b;color:var(--a);font-size:14px;overflow:auto;padding:14px;border-radius:10px}
